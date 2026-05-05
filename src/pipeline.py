@@ -1,4 +1,5 @@
 import pandas as pd
+import os
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
@@ -31,6 +32,9 @@ def save_data(df):
         print("⚠️ Nothing to save")
         return
 
+    # 🔥 THIS FIXES YOUR ISSUE
+    os.makedirs("data", exist_ok=True)
+
     file_path = "data/output.xlsx"
 
     df.columns = [col.upper() for col in df.columns]
@@ -60,4 +64,4 @@ def save_data(df):
 
         ws.freeze_panes = "A2"
 
-    print(f"✅ Saved formatted file → {file_path}")
+    print(f"✅ Saved → {file_path}")
